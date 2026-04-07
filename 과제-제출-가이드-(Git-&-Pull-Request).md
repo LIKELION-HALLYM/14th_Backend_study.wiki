@@ -11,10 +11,12 @@ Fork → Clone → Upstream 등록 → 브랜치 생성 → 과제 수행 → Pu
 ---
  
 ## 1. Fork
- 
+<img width="996" height="352" alt="image" src="https://github.com/user-attachments/assets/4774f837-b316-4d8c-8610-338ff51d56f8" />
+
 원본 레포에서 우측 상단 **Fork** 버튼을 클릭합니다.
  
 완료되면 본인 GitHub 계정에 동일한 레포가 생성됩니다.
+
  
 ---
  
