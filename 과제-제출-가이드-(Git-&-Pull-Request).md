@@ -153,7 +153,7 @@ git push origin feat/week1-이름
 | 항목 | 값 |
 |---|---|
 | base repository | 원본 레포 |
-| base branch | `submission` (또는 `week1`) |
+| base branch | `submission`  |
 | compare | 본인 레포 |
 | compare branch | `feat/week1-이름` |
  
