@@ -1,4 +1,3 @@
-
 > 한림대학교 멋쟁이사자처럼 백엔드 스터디 | 초보자 기준
  
 ---
@@ -6,7 +5,7 @@
 ## 전체 흐름
  
 ```
-Fork → Clone → 브랜치 생성 → 과제 수행 → Push → PR 제출
+Fork → Clone → Upstream 등록 → 브랜치 생성 → 과제 수행 → Push → PR 제출
 ```
  
 ---
@@ -28,9 +27,52 @@ cd 레포명
  
 ---
  
-## 3. 브랜치 생성
+## 3. Upstream 등록
+ 
+> 최초 1회만 진행합니다.
+ 
+| 이름 | 가리키는 곳 |
+|---|---|
+| `origin` | 내 Fork 레포 (내 GitHub) |
+| `upstream` | 원본 레포 (멋사 GitHub) |
+ 
+`upstream`을 등록해두어야 새 주차 폴더를 pull 받을 수 있습니다.
  
 ```bash
+git remote add upstream 원본-repo-url
+```
+ 
+등록 확인
+ 
+```bash
+git remote -v
+# origin    내-repo-url (fetch)
+# origin    내-repo-url (push)
+# upstream  원본-repo-url (fetch)
+# upstream  원본-repo-url (push)
+```
+ 
+---
+ 
+## 4. 새 주차 시작 전 — Pull
+ 
+> 운영진이 새 주차 폴더 생성을 안내했을 때 진행합니다.
+ 
+```bash
+git checkout main
+git pull upstream main
+```
+ 
+완료되면 새 주차 폴더(`week2` 등)가 로컬에 생깁니다.
+ 
+---
+ 
+## 5. 브랜치 생성 및 전환
+ 
+브랜치는 과제 작업을 `main`과 분리하기 위해 생성합니다.
+ 
+```bash
+# 브랜치 생성과 동시에 전환
 git checkout -b feat/week1-이름
 ```
  
@@ -40,36 +82,50 @@ git checkout -b feat/week1-이름
 git checkout -b feat/week1-이평강
 ```
  
+이미 브랜치를 만든 경우 전환만 할 때는 `-b` 없이 실행합니다.
+ 
+```bash
+git checkout feat/week1-이평강
+```
+ 
+현재 브랜치 확인
+ 
+```bash
+git branch
+```
+ 
 ---
  
-## 4. 과제 수행
+## 6. 과제 수행
  
 ### 폴더 구조
+ 
+운영진이 아래 구조까지 미리 생성해둡니다. 본인 `src` 폴더 안에 파일만 추가하면 됩니다.
  
 ```
 week1/
 └── 본인이름/
-    └── 코드 작성
+    └── src/
+        └── 여기에 코드 작성
 ```
  
 예시
  
 ```
-week1/이평강/1주차_과제1_이평강.java
+week1/이평강/src/1주차_과제1_이평강.java
 ```
  
 ### 주의사항
  
 | 항목 | 허용 여부 |
 |---|---|
-| 본인 폴더 수정 | O |
+| 본인 `src` 폴더 내 작업 | O |
 | 다른 사람 폴더 수정 | X |
-| `template` 수정 | X |
 | `README` 수정 | X |
  
 ---
  
-## 5. Commit & Push
+## 7. Commit & Push
  
 ```bash
 git add .
@@ -79,7 +135,7 @@ git push origin feat/week1-이름
  
 ---
  
-## 6. Pull Request 생성
+## 8. Pull Request 생성
  
 ### 1) GitHub에서 "Compare & pull request" 클릭
  
@@ -121,13 +177,13 @@ git push origin feat/week1-이름
  
 ---
  
-## 7. 제출 완료 기준
+## 9. 제출 완료 기준
  
 PR 생성 시점에 제출이 인정됩니다. Merge 여부와는 무관합니다.
  
 ---
  
-## 8. PR 업데이트 (선택)
+## 10. PR 업데이트 (선택)
  
 아래 메시지가 표시되는 경우에만 진행합니다.
  
@@ -141,9 +197,20 @@ GitHub 페이지에서 **Update branch** 버튼을 클릭합니다.
  
 **방법 2 — CLI**
  
+본인 작업 브랜치에서 실행합니다.
+ 
 ```bash
+# 현재 브랜치 확인
+git branch
+ 
+# 본인 브랜치가 아니라면 이동
+git checkout feat/week1-이평강
+ 
+# 원본 레포의 submission 브랜치 내용을 가져와 반영
 git pull upstream submission
-git push
+ 
+# 반영된 내용을 본인 원격 브랜치에 push
+git push origin feat/week1-이평강
 ```
  
 ---
@@ -163,9 +230,13 @@ git push
  
 네, 정상입니다. 본인 폴더 외에는 절대 수정하지 마세요.
  
+**Q. upstream은 꼭 등록해야 하나요?**
+ 
+네, 등록하지 않으면 새 주차 폴더를 pull 받을 수 없습니다. 최초 1회만 진행하면 됩니다.
+ 
 **Q. pull을 꼭 해야 하나요?**
  
-처음 제출할 때는 필요 없습니다. `out-of-date` 메시지가 뜨면 그때 진행하세요.
+처음 제출할 때는 필요 없습니다. 새 주차 시작 전 운영진 안내에 따라 진행하세요.
  
 **Q. merge는 누가 하나요?**
  
@@ -178,3 +249,4 @@ git push
 ```
 PR을 submission 브랜치로 보내야 제출이 인정됩니다.
 ```
+ 
