@@ -24,6 +24,8 @@ Fork → Clone → Upstream 등록 → 브랜치 생성 → 과제 수행 → Pu
  
 ## 2. Clone
  
+<img width="827" height="436" alt="image" src="https://github.com/user-attachments/assets/2a314254-0a42-45de-bd9a-d595fd5b986f" />
+
 ```bash
 git clone 내-repo-url
 cd 레포명
@@ -43,19 +45,17 @@ cd 레포명
 `upstream`을 등록해두어야 새 주차 폴더를 pull 받을 수 있습니다.
  
 ```bash
-git remote add upstream 원본-repo-url
+git remote add upstream https://github.com/LIKELION-HALLYM/14th_Backend_study.git
 ```
  
 등록 확인
  
 ```bash
 git remote -v
-# origin    내-repo-url (fetch)
-# origin    내-repo-url (push)
-# upstream  원본-repo-url (fetch)
-# upstream  원본-repo-url (push)
 ```
  
+<img width="725" height="108" alt="image" src="https://github.com/user-attachments/assets/7f27faf9-92c3-4999-bee2-401c384835ab" />
+
 ---
  
 ## 4. 새 주차 시작 전 — Pull
@@ -100,14 +100,17 @@ git branch
  
 ---
  
-## 6. 과제 수행
+## 6. 과제 및 실습 수행
  
 ### 폴더 구조
  
 운영진이 아래 구조까지 미리 생성해둡니다. 본인 `src` 폴더 안에 파일만 추가하면 됩니다.
+
+과제 관련(과제 설명, 요구사항, 제출 기준) 설명은 주차별 `week` 폴더 바로 안 `README.md`를 참고하여 수행합니다.
  
 ```
 week1/
+└── README.md
 └── 본인이름/
     └── src/
         └── 여기에 코드 작성
@@ -116,7 +119,7 @@ week1/
 예시
  
 ```
-week1/이평강/src/1주차_과제1_이평강.java
+week1/이평강/src/1주차_실습1_이평강.java
 ```
  
 ### 주의사항
@@ -240,7 +243,9 @@ git push origin feat/week1-이평강
  
 **Q. pull을 꼭 해야 하나요?**
  
-처음 제출할 때는 필요 없습니다. 새 주차 시작 전 운영진 안내에 따라 진행하세요.
+처음 제출할 때는 필요 없습니다. 
+
+단, PR을 올린 뒤 다른 사람의 PR이 먼저 merge되면 `out-of-date` 메시지가 표시됩니다. 이 경우 10번 항목을 참고해 pull 후 다시 push하세요.
  
 **Q. merge는 누가 하나요?**
  
