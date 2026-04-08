@@ -115,6 +115,8 @@ week1/
     └── src/
         └── 여기에 코드 작성
 ```
+<img width="459" height="173" alt="image" src="https://github.com/user-attachments/assets/bc09a74b-a93b-4d4d-bbea-562b7ff319cb" />
+
  
 예시
  
@@ -168,7 +170,7 @@ git push origin feat/week1-이름
 ### 4) PR 본문 템플릿
  
 ```markdown
-## 구현 내용
+## 과제 이름
 - 
  
 ## 어려웠던 점 / 느낀 점
